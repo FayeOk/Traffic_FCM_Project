@@ -1,0 +1,107 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <!-- 场景S12: 时变混合（早低峰→早高峰EW→午平峰→晚高峰NS） -->
+
+    <vType id="car"   accel="2.6" decel="4.5" sigma="0.5" length="5"  minGap="2.5" maxSpeed="13.89" guiShape="passenger"/>
+    <vType id="truck" accel="1.3" decel="4.0" sigma="0.5" length="10" minGap="3.0" maxSpeed="11.11" guiShape="truck"/>
+
+    <!-- 早低峰 (0-600s) -->
+    <flow id="S12_早低峰_f0" type="car" from="-11" to="49" begin="0" end="600" vehsPerHour="50" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f1" type="car" from="-11" to="E0" begin="0" end="600" vehsPerHour="37" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f2" type="car" from="-11" to="15" begin="0" end="600" vehsPerHour="30" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f3" type="car" from="-11" to="-172" begin="0" end="600" vehsPerHour="37" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f4" type="car" from="-15" to="49" begin="0" end="600" vehsPerHour="50" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f5" type="car" from="-15" to="11" begin="0" end="600" vehsPerHour="37" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f6" type="car" from="-15" to="E0" begin="0" end="600" vehsPerHour="37" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f7" type="car" from="-49" to="11" begin="0" end="600" vehsPerHour="50" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f8" type="car" from="-49" to="15" begin="0" end="600" vehsPerHour="37" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f9" type="car" from="-49" to="-172" begin="0" end="600" vehsPerHour="30" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f10" type="car" from="172" to="11" begin="0" end="600" vehsPerHour="50" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f11" type="car" from="172" to="E0" begin="0" end="600" vehsPerHour="37" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f12" type="car" from="172" to="49" begin="0" end="600" vehsPerHour="30" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f13" type="car" from="-114" to="11" begin="0" end="600" vehsPerHour="37" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f14" type="car" from="-114" to="E0" begin="0" end="600" vehsPerHour="37" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f15" type="car" from="-114" to="49" begin="0" end="600" vehsPerHour="30" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f16" type="car" from="-202" to="E0" begin="0" end="600" vehsPerHour="45" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f17" type="car" from="-202" to="11" begin="0" end="600" vehsPerHour="37" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f18" type="car" from="-202" to="49" begin="0" end="600" vehsPerHour="37" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f19" type="car" from="-E0" to="11" begin="0" end="600" vehsPerHour="62" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f20" type="car" from="-E0" to="15" begin="0" end="600" vehsPerHour="50" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f21" type="car" from="-E0" to="49" begin="0" end="600" vehsPerHour="55" departLane="best" departSpeed="max"/>
+    <flow id="S12_早低峰_f22" type="car" from="-E0" to="-172" begin="0" end="600" vehsPerHour="37" departLane="best" departSpeed="max"/>
+
+    <!-- 早高峰EW (600-1800s) -->
+    <flow id="S12_早高峰EW_f0" type="car" from="-11" to="49" begin="600" end="1800" vehsPerHour="432" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f1" type="car" from="-11" to="E0" begin="600" end="1800" vehsPerHour="240" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f2" type="car" from="-11" to="15" begin="600" end="1800" vehsPerHour="180" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f3" type="car" from="-11" to="-172" begin="600" end="1800" vehsPerHour="240" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f4" type="car" from="-15" to="49" begin="600" end="1800" vehsPerHour="216" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f5" type="car" from="-15" to="11" begin="600" end="1800" vehsPerHour="144" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f6" type="car" from="-15" to="E0" begin="600" end="1800" vehsPerHour="120" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f7" type="car" from="-49" to="11" begin="600" end="1800" vehsPerHour="408" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f8" type="car" from="-49" to="15" begin="600" end="1800" vehsPerHour="216" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f9" type="car" from="-49" to="-172" begin="600" end="1800" vehsPerHour="144" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f10" type="car" from="172" to="11" begin="600" end="1800" vehsPerHour="336" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f11" type="car" from="172" to="E0" begin="600" end="1800" vehsPerHour="192" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f12" type="car" from="172" to="49" begin="600" end="1800" vehsPerHour="144" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f13" type="car" from="-114" to="11" begin="600" end="1800" vehsPerHour="216" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f14" type="car" from="-114" to="E0" begin="600" end="1800" vehsPerHour="192" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f15" type="car" from="-114" to="49" begin="600" end="1800" vehsPerHour="120" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f16" type="car" from="-202" to="E0" begin="600" end="1800" vehsPerHour="144" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f17" type="car" from="-202" to="11" begin="600" end="1800" vehsPerHour="120" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f18" type="car" from="-202" to="49" begin="600" end="1800" vehsPerHour="120" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f19" type="car" from="-E0" to="11" begin="600" end="1800" vehsPerHour="384" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f20" type="car" from="-E0" to="15" begin="600" end="1800" vehsPerHour="216" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f21" type="car" from="-E0" to="49" begin="600" end="1800" vehsPerHour="240" departLane="best" departSpeed="max"/>
+    <flow id="S12_早高峰EW_f22" type="car" from="-E0" to="-172" begin="600" end="1800" vehsPerHour="168" departLane="best" departSpeed="max"/>
+
+    <!-- 午平峰 (1800-2700s) -->
+    <flow id="S12_午平峰_f0" type="car" from="-11" to="49" begin="1800" end="2700" vehsPerHour="130" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f1" type="car" from="-11" to="E0" begin="1800" end="2700" vehsPerHour="97" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f2" type="car" from="-11" to="15" begin="1800" end="2700" vehsPerHour="78" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f3" type="car" from="-11" to="-172" begin="1800" end="2700" vehsPerHour="97" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f4" type="car" from="-15" to="49" begin="1800" end="2700" vehsPerHour="130" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f5" type="car" from="-15" to="11" begin="1800" end="2700" vehsPerHour="97" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f6" type="car" from="-15" to="E0" begin="1800" end="2700" vehsPerHour="97" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f7" type="car" from="-49" to="11" begin="1800" end="2700" vehsPerHour="130" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f8" type="car" from="-49" to="15" begin="1800" end="2700" vehsPerHour="97" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f9" type="car" from="-49" to="-172" begin="1800" end="2700" vehsPerHour="78" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f10" type="car" from="172" to="11" begin="1800" end="2700" vehsPerHour="130" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f11" type="car" from="172" to="E0" begin="1800" end="2700" vehsPerHour="97" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f12" type="car" from="172" to="49" begin="1800" end="2700" vehsPerHour="78" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f13" type="car" from="-114" to="11" begin="1800" end="2700" vehsPerHour="97" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f14" type="car" from="-114" to="E0" begin="1800" end="2700" vehsPerHour="97" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f15" type="car" from="-114" to="49" begin="1800" end="2700" vehsPerHour="78" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f16" type="car" from="-202" to="E0" begin="1800" end="2700" vehsPerHour="117" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f17" type="car" from="-202" to="11" begin="1800" end="2700" vehsPerHour="97" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f18" type="car" from="-202" to="49" begin="1800" end="2700" vehsPerHour="97" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f19" type="car" from="-E0" to="11" begin="1800" end="2700" vehsPerHour="162" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f20" type="car" from="-E0" to="15" begin="1800" end="2700" vehsPerHour="130" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f21" type="car" from="-E0" to="49" begin="1800" end="2700" vehsPerHour="143" departLane="best" departSpeed="max"/>
+    <flow id="S12_午平峰_f22" type="car" from="-E0" to="-172" begin="1800" end="2700" vehsPerHour="97" departLane="best" departSpeed="max"/>
+
+    <!-- 晚高峰NS (2700-3600s) -->
+    <flow id="S12_晚高峰NS_f0" type="car" from="-11" to="49" begin="2700" end="3600" vehsPerHour="132" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f1" type="car" from="-11" to="E0" begin="2700" end="3600" vehsPerHour="88" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f2" type="car" from="-11" to="15" begin="2700" end="3600" vehsPerHour="66" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f3" type="car" from="-11" to="-172" begin="2700" end="3600" vehsPerHour="66" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f4" type="car" from="-15" to="49" begin="2700" end="3600" vehsPerHour="330" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f5" type="car" from="-15" to="11" begin="2700" end="3600" vehsPerHour="220" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f6" type="car" from="-15" to="E0" begin="2700" end="3600" vehsPerHour="220" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f7" type="car" from="-49" to="11" begin="2700" end="3600" vehsPerHour="132" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f8" type="car" from="-49" to="15" begin="2700" end="3600" vehsPerHour="88" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f9" type="car" from="-49" to="-172" begin="2700" end="3600" vehsPerHour="66" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f10" type="car" from="172" to="11" begin="2700" end="3600" vehsPerHour="110" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f11" type="car" from="172" to="E0" begin="2700" end="3600" vehsPerHour="88" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f12" type="car" from="172" to="49" begin="2700" end="3600" vehsPerHour="66" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f13" type="car" from="-114" to="11" begin="2700" end="3600" vehsPerHour="220" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f14" type="car" from="-114" to="E0" begin="2700" end="3600" vehsPerHour="220" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f15" type="car" from="-114" to="49" begin="2700" end="3600" vehsPerHour="165" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f16" type="car" from="-202" to="E0" begin="2700" end="3600" vehsPerHour="198" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f17" type="car" from="-202" to="11" begin="2700" end="3600" vehsPerHour="132" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f18" type="car" from="-202" to="49" begin="2700" end="3600" vehsPerHour="132" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f19" type="car" from="-E0" to="11" begin="2700" end="3600" vehsPerHour="440" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f20" type="car" from="-E0" to="15" begin="2700" end="3600" vehsPerHour="330" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f21" type="car" from="-E0" to="49" begin="2700" end="3600" vehsPerHour="385" departLane="best" departSpeed="max"/>
+    <flow id="S12_晚高峰NS_f22" type="car" from="-E0" to="-172" begin="2700" end="3600" vehsPerHour="220" departLane="best" departSpeed="max"/>
+
+</routes>

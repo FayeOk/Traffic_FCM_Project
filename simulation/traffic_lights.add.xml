@@ -1,0 +1,95 @@
+<additional>
+    <!-- 主要交叉口固定配时信号灯 -->
+    <!-- 周期=82s: 绿灯35s + 黄灯4s + 全红2s, 双相位 -->
+
+    <!-- 交叉口 1: 入射路段 ['-7', '-9', '-3', '-11'] -->
+    <tlLogic id="1" type="static" programID="0" offset="0">
+        <phase duration="35"       state="GGrrGGrr"/>  <!-- 相位1绿灯 -->
+        <phase duration="4"      state="yyrryyrr"/>  <!-- 相位1黄灯 -->
+        <phase duration="2"   state="rrrrrrrr"/>  <!-- 全红 -->
+        <phase duration="35"       state="rrGGrrGG"/>  <!-- 相位2绿灯 -->
+        <phase duration="4"      state="rryyrryy"/>  <!-- 相位2黄灯 -->
+        <phase duration="2"   state="rrrrrrrr"/>  <!-- 全红 -->
+    </tlLogic>
+
+    <!-- 交叉口 8: 入射路段 ['-25', '-19', '-17', '9'] -->
+    <tlLogic id="8" type="static" programID="0" offset="0">
+        <phase duration="35"       state="GGrrrrGG"/>  <!-- 相位1绿灯 -->
+        <phase duration="4"      state="yyrrrryy"/>  <!-- 相位1黄灯 -->
+        <phase duration="2"   state="rrrrrrrr"/>  <!-- 全红 -->
+        <phase duration="35"       state="rrGGGGrr"/>  <!-- 相位2绿灯 -->
+        <phase duration="4"      state="rryyyyrr"/>  <!-- 相位2黄灯 -->
+        <phase duration="2"   state="rrrrrrrr"/>  <!-- 全红 -->
+    </tlLogic>
+
+    <!-- 交叉口 18: 入射路段 ['-33', '-49', '-37', '19'] -->
+    <tlLogic id="18" type="static" programID="0" offset="0">
+        <phase duration="35"       state="GGrrrrGG"/>  <!-- 相位1绿灯 -->
+        <phase duration="4"      state="yyrrrryy"/>  <!-- 相位1黄灯 -->
+        <phase duration="2"   state="rrrrrrrr"/>  <!-- 全红 -->
+        <phase duration="35"       state="rrGGGGrr"/>  <!-- 相位2绿灯 -->
+        <phase duration="4"      state="rryyyyrr"/>  <!-- 相位2黄灯 -->
+        <phase duration="2"   state="rrrrrrrr"/>  <!-- 全红 -->
+    </tlLogic>
+
+    <!-- 交叉口 6: 入射路段 ['-E0', '-110', '7', '-202'] -->
+    <tlLogic id="6" type="static" programID="0" offset="0">
+        <phase duration="35"       state="GGrrGGrr"/>  <!-- 相位1绿灯 -->
+        <phase duration="4"      state="yyrryyrr"/>  <!-- 相位1黄灯 -->
+        <phase duration="2"   state="rrrrrrrr"/>  <!-- 全红 -->
+        <phase duration="35"       state="rrGGrrGG"/>  <!-- 相位2绿灯 -->
+        <phase duration="4"      state="rryyrryy"/>  <!-- 相位2黄灯 -->
+        <phase duration="2"   state="rrrrrrrr"/>  <!-- 全红 -->
+    </tlLogic>
+
+    <!-- 交叉口 12: 入射路段 ['17', '126', '13'] -->
+    <tlLogic id="12" type="static" programID="0" offset="0">
+        <phase duration="35"       state="GGrrGG"/>  <!-- 相位1绿灯 -->
+        <phase duration="4"      state="yyrryy"/>  <!-- 相位1黄灯 -->
+        <phase duration="2"   state="rrrrrr"/>  <!-- 全红 -->
+        <phase duration="35"       state="rrGGrr"/>  <!-- 相位2绿灯 -->
+        <phase duration="4"      state="rryyrr"/>  <!-- 相位2黄灯 -->
+        <phase duration="2"   state="rrrrrr"/>  <!-- 全红 -->
+    </tlLogic>
+
+    <!-- 交叉口 2: 入射路段 ['3', '-13', '-15'] -->
+    <tlLogic id="2" type="static" programID="0" offset="0">
+        <phase duration="35"       state="GGrrGG"/>  <!-- 相位1绿灯 -->
+        <phase duration="4"      state="yyrryy"/>  <!-- 相位1黄灯 -->
+        <phase duration="2"   state="rrrrrr"/>  <!-- 全红 -->
+        <phase duration="35"       state="rrGGrr"/>  <!-- 相位2绿灯 -->
+        <phase duration="4"      state="rryyrr"/>  <!-- 相位2黄灯 -->
+        <phase duration="2"   state="rrrrrr"/>  <!-- 全红 -->
+    </tlLogic>
+
+    <!-- 交叉口 24: 入射路段 ['-52', '25', '-84'] -->
+    <tlLogic id="24" type="static" programID="0" offset="0">
+        <phase duration="35"       state="GGGGrr"/>  <!-- 相位1绿灯 -->
+        <phase duration="4"      state="yyyyrr"/>  <!-- 相位1黄灯 -->
+        <phase duration="2"   state="rrrrrr"/>  <!-- 全红 -->
+        <phase duration="35"       state="rrrrGG"/>  <!-- 相位2绿灯 -->
+        <phase duration="4"      state="rrrryy"/>  <!-- 相位2黄灯 -->
+        <phase duration="2"   state="rrrrrr"/>  <!-- 全红 -->
+    </tlLogic>
+
+    <!-- 交叉口 32: 入射路段 ['172', '33', '52'] -->
+    <tlLogic id="32" type="static" programID="0" offset="0">
+        <phase duration="35"       state="GGrrGG"/>  <!-- 相位1绿灯 -->
+        <phase duration="4"      state="yyrryy"/>  <!-- 相位1黄灯 -->
+        <phase duration="2"   state="rrrrrr"/>  <!-- 全红 -->
+        <phase duration="35"       state="rrGGrr"/>  <!-- 相位2绿灯 -->
+        <phase duration="4"      state="rryyrr"/>  <!-- 相位2黄灯 -->
+        <phase duration="2"   state="rrrrrr"/>  <!-- 全红 -->
+    </tlLogic>
+
+    <!-- 交叉口 36: 入射路段 ['37', '-114', '-178'] -->
+    <tlLogic id="36" type="static" programID="0" offset="0">
+        <phase duration="35"       state="GGrrGG"/>  <!-- 相位1绿灯 -->
+        <phase duration="4"      state="yyrryy"/>  <!-- 相位1黄灯 -->
+        <phase duration="2"   state="rrrrrr"/>  <!-- 全红 -->
+        <phase duration="35"       state="rrGGrr"/>  <!-- 相位2绿灯 -->
+        <phase duration="4"      state="rryyrr"/>  <!-- 相位2黄灯 -->
+        <phase duration="2"   state="rrrrrr"/>  <!-- 全红 -->
+    </tlLogic>
+
+</additional>
