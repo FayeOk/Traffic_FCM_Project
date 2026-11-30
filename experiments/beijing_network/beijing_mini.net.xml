@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<net version="1.16" junctionCornerDetail="5" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-446200.00,-4417000.00" convBoundary="0.00,0.00,500.00,450.00" origBoundary="116.3725,39.9045,116.3780,39.9085" projParameter="+proj=utm +zone=50 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <edge id="Changan_East" from="J_West" to="J_Center" priority="12" type="highway.trunk">
+        <lane id="Changan_East_0" index="0" speed="19.44" length="250.00" shape="0.00,203.50 250.00,203.50" width="3.75"/>
+        <lane id="Changan_East_1" index="1" speed="19.44" length="250.00" shape="0.00,200.00 250.00,200.00" width="3.75"/>
+        <lane id="Changan_East_2" index="2" speed="19.44" length="250.00" shape="0.00,196.50 250.00,196.50" width="3.75"/>
+    </edge>
+
+    <edge id="Changan_West" from="J_Center" to="J_West" priority="12" type="highway.trunk">
+        <lane id="Changan_West_0" index="0" speed="19.44" length="250.00" shape="250.00,210.50 0.00,210.50" width="3.75"/>
+        <lane id="Changan_West_1" index="1" speed="19.44" length="250.00" shape="250.00,207.00 0.00,207.00" width="3.75"/>
+    </edge>
+
+    <edge id="Xidan_North" from="J_Center" to="J_North" priority="8" type="highway.primary">
+        <lane id="Xidan_North_0" index="0" speed="13.89" length="200.00" shape="246.80,210.00 246.80,410.00" width="3.25"/>
+        <lane id="Xidan_North_1" index="1" speed="13.89" length="200.00" shape="250.00,210.00 250.00,410.00" width="3.25"/>
+    </edge>
+
+    <edge id="Xidan_South" from="J_South" to="J_Center" priority="8" type="highway.primary">
+        <lane id="Xidan_South_0" index="0" speed="13.89" length="200.00" shape="253.20,0.00 253.20,190.00" width="3.25"/>
+    </edge>
+
+    <junction id="J_Center" type="traffic_light" x="250.00" y="200.00" incLanes="Changan_East_0 Changan_East_1 Changan_East_2 Xidan_South_0" intLanes="" shape="240.00,215.00 260.00,215.00 260.00,185.00 240.00,185.00"/>
+    <junction id="J_West" type="dead_end" x="0.00" y="200.00"/>
+    <junction id="J_North" type="dead_end" x="250.00" y="450.00"/>
+    <junction id="J_South" type="dead_end" x="250.00" y="0.00"/>
+
+    <tlLogic id="J_Center" type="static" programID="0" offset="0">
+        <phase duration="60" state="GGGGrrrr"/> <phase duration="5"  state="yyyyrrrr"/>
+        <phase duration="30" state="rrrrGGGG"/> <phase duration="5"  state="rrrryyyy"/>
+    </tlLogic>
+
+</net>
