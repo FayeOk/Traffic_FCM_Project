@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+__MACOSX/
+.vscode/
+.env
+*.db
+*.db-wal
+*.db-shm
+.ipynb_checkpoints/
+myenv/
+venv/
+.venv/
