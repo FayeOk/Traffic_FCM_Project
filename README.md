@@ -5,6 +5,7 @@
 项目包含完整链路：**SUMO 仿真造数据 → FCM 权重学习（DE / PSO / FCMEVOL 三种算法对比）→ Flask Web 平台在线推演与可视化**。方法对标 Chmiel & Szwed (2015)。
 
 > 最后更新：2026-11-30　｜　状态：核心功能已完成，仍在迭代（见文末"待开发"）
+> 软件系统本地演示视频：https://t.bilibili.com/1276141054027890705?share_source=pc_native
 
 ---
 
