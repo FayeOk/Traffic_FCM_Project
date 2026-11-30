@@ -1,6 +1,6 @@
 # 路网态势推演虚拟传感器平台（Traffic FCM Project）
 
-基于**模糊认知图（Fuzzy Cognitive Map, FCM）**的路网交通状态推演系统：只在少数路段布设真实传感器，其余"不可观测路段"的道路占有率（occupancy）由 FCM 推演得到，相当于给路网增加"虚拟传感器"。
+基于 **模糊认知图（Fuzzy Cognitive Map, FCM）** 的路网交通状态推演系统：只在少数路段布设真实传感器，其余"不可观测路段"的道路占有率（occupancy）由 FCM 推演得到，相当于给路网增加"虚拟传感器"。
 
 项目包含完整链路：**SUMO 仿真造数据 → FCM 权重学习（DE / PSO / FCMEVOL 三种算法对比）→ Flask Web 平台在线推演与可视化**。方法对标 Chmiel & Szwed (2015)。
 
