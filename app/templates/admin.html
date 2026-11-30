@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block title %}系统管理 - FCM推演平台{% endblock %}
+{% block page_title %}系统管理与配置{% endblock %}
+{% block content %}
+<div class="row g-3">
+    <!-- 引擎状态 -->
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header"><i class="fa fa-microchip me-2 text-primary"></i>推理引擎状态</div>
+            <div class="card-body">
+                <table class="table table-sm table-borderless">
+                    <tr>
+                        <td class="text-muted">当前算法</td>
+                        <td><span class="badge bg-primary fs-6">{{ engine_status.get('current_algorithm','—')|upper
+                                }}</span></td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">可用算法</td>
+                        <td>{{ engine_status.get('available_algorithms',[])|join(', ')|upper }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">路段总数</td>
+                        <td>{{ engine_status.get('n_segments','—') }} 条</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">可观测</td>
+                        <td>{{ engine_status.get('n_observable','—') }} 条</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">不可观测</td>
+                        <td>{{ engine_status.get('n_unobservable','—') }} 条</td>
+                    </tr>
+                </table>
+                <div class="d-flex gap-2 flex-wrap mt-2">
+                    {% for algo in engine_status.get('available_algorithms', []) %}
+                    <button class="btn btn-sm btn-outline-primary" onclick="switchAlgo('{{ algo }}')">
+                        切换至 {{ algo|upper }}
+                    </button>
+                    {% endfor %}
+                </div>
+                <div id="switch-result" class="mt-2 small text-success" style="display:none"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 传感器API文档 -->
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header"><i class="fa fa-plug me-2 text-primary"></i>传感器接入API文档</div>
+            <div class="card-body">
+                <p class="small text-muted">向以下地址发送POST请求即可接入传感器数据：</p>
+                <div class="bg-dark text-light p-3 rounded" style="font-size:12px;font-family:monospace">
+                    <div class="text-success"># 单条数据接入</div>
+                    POST /api/v1/sensor/data<br>
+                    Header: X-API-Token: (由 FCM_API_TOKEN 环境变量配置)<br>
+                    Body: {<br>
+                    &nbsp;"segment_id": "-114",<br>
+                    &nbsp;"occupancy": 0.45,<br>
+                    &nbsp;"timestamp": "2026-03-24 10:00:00"<br>
+                    }<br><br>
+                    <div class="text-success"># 批量接入</div>
+                    POST /api/v1/sensor/batch<br>
+                    Body: {"readings": [{...}, {...}]}<br><br>
+                    <div class="text-success"># 实时推理</div>
+                    POST /api/v1/infer<br>
+                    Body: {"obs_values": {"seg_id": 0.5, ...}}
+                </div>
+                <div class="mt-2">
+                    <button class="btn btn-sm btn-outline-primary" onclick="testAPI()">
+                        <i class="fa fa-play me-1"></i>测试API连通性
+                    </button>
+                    <span id="api-test-result" class="small ms-2"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 系统统计 -->
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header"><i class="fa fa-chart-pie me-2 text-primary"></i>系统运行统计</div>
+            <div class="card-body">
+                <div class="row g-3" id="stats-row">
+                    <div class="col-md-3">
+                        <div class="metric-card">
+                            <div class="metric-value" id="s-infer">—</div>
+                            <div class="metric-label">累计推理次数</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="metric-card">
+                            <div class="metric-value" id="s-latency">—</div>
+                            <div class="metric-label">平均推理延迟</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="metric-card">
+                            <div class="metric-value" id="s-sensor">—</div>
+                            <div class="metric-label">传感器数据量</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="metric-card">
+                            <div class="metric-value text-danger" id="s-alerts">—</div>
+                            <div class="metric-label">未确认告警</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 预警阈值配置 -->
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header"><i class="fa fa-bell me-2 text-warning"></i>预警阈值配置</div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">WARNING 阈值（缓行告警）</label>
+                    <div class="d-flex align-items-center gap-2">
+                        <input type="range" class="form-range" id="thresh-warn" min="0" max="1" step="0.05" value="0.6">
+                        <span class="badge bg-warning text-dark" id="thresh-warn-val">0.60</span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">CRITICAL 阈值（严重拥堵告警）</label>
+                    <div class="d-flex align-items-center gap-2">
+                        <input type="range" class="form-range" id="thresh-crit" min="0" max="1" step="0.05" value="0.8">
+                        <span class="badge bg-danger" id="thresh-crit-val">0.80</span>
+                    </div>
+                </div>
+                <small class="text-muted">注：阈值修改将在下次推理时生效</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- 系统日志 -->
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header"><i class="fa fa-terminal me-2 text-primary"></i>系统日志</div>
+            <div class="card-body p-0">
+                <div id="log-area" style="height:200px;overflow-y:auto;background:#1a1a2e;
+             color:#a8ff78;font-family:monospace;font-size:11px;padding:12px;border-radius:0 0 10px 10px">
+                    [系统启动] FCM路网态势推演平台已运行<br>
+                    [引擎] 算法权重加载完成<br>
+                    [数据库] SQLite已初始化<br>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+    async function switchAlgo(algo) {
+        const res = await API.post('/api/v1/algorithm/switch', { algorithm: algo });
+        const el = document.getElementById('switch-result');
+        el.style.display = 'block';
+        el.textContent = res.status === 'ok'
+            ? `已切换至 ${res.current_algorithm.toUpperCase()}`
+            : `失败: ${res.error}`;
+        addLog(`[算法切换] → ${algo.toUpperCase()}`);
+    }
+
+    async function testAPI() {
+        const el = document.getElementById('api-test-result');
+        el.textContent = '测试中...';
+        try {
+            const res = await API.get('/api/v1/system/stats');
+            el.textContent = '✅ API正常';
+            el.className = 'small ms-2 text-success';
+        } catch (e) {
+            el.textContent = '❌ 连接失败';
+            el.className = 'small ms-2 text-danger';
+        }
+    }
+
+    async function loadStats() {
+        const res = await API.get('/api/v1/system/stats');
+        document.getElementById('s-infer').textContent = res.total_inferences || 0;
+        document.getElementById('s-latency').textContent = (res.avg_latency_ms || 0) + ' ms';
+        document.getElementById('s-sensor').textContent = res.total_sensor_readings || 0;
+        document.getElementById('s-alerts').textContent = res.unacknowledged_alerts || 0;
+    }
+
+    function addLog(msg) {
+        const el = document.getElementById('log-area');
+        const time = new Date().toLocaleTimeString('zh-CN');
+        el.innerHTML += `<br>[${time}] ${msg}`;
+        el.scrollTop = el.scrollHeight;
+    }
+
+    ['warn', 'crit'].forEach(k => {
+        document.getElementById(`thresh-${k}`).addEventListener('input', function () {
+            document.getElementById(`thresh-${k}-val`).textContent =
+                parseFloat(this.value).toFixed(2);
+        });
+    });
+
+    loadStats();
+    setInterval(loadStats, 15000);
+</script>
+{% endblock %}

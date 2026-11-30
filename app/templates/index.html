@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+{% block title %}系统概览 - FCM路网态势推演平台{% endblock %}
+{% block page_title %}系统概览{% endblock %}
+
+{% block content %}
+<!-- 指标卡 -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card d-flex justify-content-between align-items-start">
+            <div>
+                <div class="metric-value" id="m-infer">{{ stats.total_inferences }}</div>
+                <div class="metric-label">累计推理次数</div>
+            </div>
+            <i class="fa fa-brain metric-icon text-primary"></i>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card d-flex justify-content-between align-items-start">
+            <div>
+                <div class="metric-value" id="m-latency">{{ stats.avg_latency_ms }} ms</div>
+                <div class="metric-label">平均推理延迟</div>
+            </div>
+            <i class="fa fa-bolt metric-icon text-warning"></i>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card d-flex justify-content-between align-items-start">
+            <div>
+                <div class="metric-value" id="m-sensor">{{ stats.total_sensor_readings }}</div>
+                <div class="metric-label">传感器数据接入量</div>
+            </div>
+            <i class="fa fa-satellite metric-icon text-success"></i>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card d-flex justify-content-between align-items-start">
+            <div>
+                <div class="metric-value text-danger" id="m-alerts">{{ stats.unacknowledged_alerts }}</div>
+                <div class="metric-label">未处理告警数</div>
+            </div>
+            <i class="fa fa-bell metric-icon text-danger"></i>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <!-- 引擎状态 -->
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <i class="fa fa-microchip me-2 text-primary"></i>FCM推理引擎状态
+            </div>
+            <div class="card-body">
+                <table class="table table-sm table-borderless mb-0">
+                    <tr>
+                        <td class="text-muted">当前算法</td>
+                        <td><span class="badge bg-primary">{{ engine_status.get('current_algorithm','—') | upper
+                                }}</span></td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">路段总数</td>
+                        <td>{{ engine_status.get('n_segments', '—') }} 条</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">可观测路段</td>
+                        <td>{{ engine_status.get('n_observable','—') }} 条（47.4%）</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">不可观测路段</td>
+                        <td>{{ engine_status.get('n_unobservable','—') }} 条（推理目标）</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">可用算法</td>
+                        <td>{{ engine_status.get('available_algorithms', []) | join(' / ') | upper }}</td>
+                    </tr>
+                </table>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                    {% for algo in engine_status.get('available_algorithms', []) %}
+                    <button class="btn btn-sm btn-outline-primary switch-algo" data-algo="{{ algo }}">
+                        切换至 {{ algo | upper }}
+                    </button>
+                    {% endfor %}
+                </div>
+                <div id="switch-msg" class="mt-2 small text-success" style="display:none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 快速入口 -->
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <i class="fa fa-rocket me-2 text-primary"></i>快速入口
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <a href="{{ url_for('map_view') }}"
+                        class="list-group-item list-group-item-action d-flex align-items-center gap-3 py-3">
+                        <i class="fa fa-map fa-lg text-primary" style="width:24px"></i>
+                        <div>
+                            <div class="fw-600">路网地图可视化</div>
+                            <small class="text-muted">查看路段occupancy热力图</small>
+                        </div>
+                    </a>
+                    <a href="{{ url_for('inference_view') }}"
+                        class="list-group-item list-group-item-action d-flex align-items-center gap-3 py-3">
+                        <i class="fa fa-brain fa-lg text-success" style="width:24px"></i>
+                        <div>
+                            <div class="fw-600">因果传播动态仿真</div>
+                            <small class="text-muted">调整路段状态观察因果响应</small>
+                        </div>
+                    </a>
+                    <a href="{{ url_for('history_view') }}"
+                        class="list-group-item list-group-item-action d-flex align-items-center gap-3 py-3">
+                        <i class="fa fa-history fa-lg text-warning" style="width:24px"></i>
+                        <div>
+                            <div class="fw-600">历史数据回放</div>
+                            <small class="text-muted">回放历史路网状态演变</small>
+                        </div>
+                    </a>
+                    <a href="{{ url_for('compare_view') }}"
+                        class="list-group-item list-group-item-action d-flex align-items-center gap-3 py-3">
+                        <i class="fa fa-chart-bar fa-lg text-info" style="width:24px"></i>
+                        <div>
+                            <div class="fw-600">多算法结果对比</div>
+                            <small class="text-muted">DE / PSO / FCMEVOL并行推理</small>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 演示数据注入 -->
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <i class="fa fa-play-circle me-2 text-primary"></i>演示数据注入
+            </div>
+            <div class="card-body">
+                <p class="small text-muted mb-3">选择交通场景，向系统注入模拟传感器数据，
+                    触发FCM推理并在路网地图上实时显示。</p>
+                <select class="form-select form-select-sm mb-2" id="demo-scene">
+                    <option value="0.1">自由流（低流量 ×0.3）</option>
+                    <option value="0.35" selected>平峰（中流量 ×0.7）</option>
+                    <option value="0.6">早高峰（×1.0）</option>
+                    <option value="0.85">超高峰（×1.4）</option>
+                </select>
+                <select class="form-select form-select-sm mb-3" id="demo-spike">
+                    <option value="">无突发拥堵</option>
+                    <option value="-114">路段 -114 突发拥堵</option>
+                    <option value="-13">路段 -13 突发拥堵</option>
+                    <option value="7">路段 7 突发拥堵</option>
+                    <option value="84">路段 84 突发拥堵</option>
+                </select>
+                <button class="btn btn-primary w-100" id="btn-inject">
+                    <i class="fa fa-satellite-dish me-2"></i>注入演示数据
+                </button>
+                <div id="inject-result" class="mt-2 small" style="display:none;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 最近告警 -->
+<div class="row g-3 mt-0">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="fa fa-bell me-2 text-danger"></i>最近告警记录</span>
+                <a href="{{ url_for('alerts_view') }}" class="btn btn-sm btn-outline-secondary">查看全部</a>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-sm table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>路段</th>
+                            <th>占有率</th>
+                            <th>告警级别</th>
+                            <th>时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="alerts-table">
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-3">加载中...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // 算法切换
+    document.querySelectorAll('.switch-algo').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const algo = btn.dataset.algo;
+            const res = await API.post('/api/v1/algorithm/switch', { algorithm: algo });
+            const msg = document.getElementById('switch-msg');
+            msg.style.display = 'block';
+            msg.textContent = res.status === 'ok'
+                ? `已切换至 ${res.current_algorithm.toUpperCase()}`
+                : `切换失败: ${res.error}`;
+            setTimeout(() => msg.style.display = 'none', 3000);
+        });
+    });
+
+    // 演示注入
+    document.getElementById('btn-inject').addEventListener('click', async () => {
+        const occ = parseFloat(document.getElementById('demo-scene').value);
+        const spike = document.getElementById('demo-spike').value;
+        const btn = document.getElementById('btn-inject');
+        btn.disabled = true; btn.innerHTML = '<i class="fa fa-spinner spin me-2"></i>注入中...';
+        const res = await API.post('/api/v1/demo/inject', {
+            base_occupancy: occ, spike_segment: spike || null
+        });
+        const el = document.getElementById('inject-result');
+        el.style.display = 'block';
+        el.className = 'mt-2 small text-success';
+        el.textContent = res.status === 'ok'
+            ? `注入成功！${Object.keys(res.obs_values || {}).length}条可观测 + ${res.inferred_count}条推理`
+            : `注入失败`;
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa fa-satellite-dish me-2"></i>注入演示数据';
+        loadAlerts();
+    });
+
+    // 加载告警
+    async function loadAlerts() {
+        const res = await API.get('/api/v1/alerts?limit=8');
+        const tbody = document.getElementById('alerts-table');
+        if (!res.alerts || !res.alerts.length) {
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">暂无告警</td></tr>';
+            return;
+        }
+        tbody.innerHTML = res.alerts.map(a => `
+    <tr>
+      <td><code>${a.segment_id}</code></td>
+      <td>
+        <div class="occ-bar" style="width:80px">
+          <div class="occ-fill" style="width:${(a.occupancy_value * 100).toFixed(0)}%;
+               background:${occColor(a.occupancy_value)}"></div>
+        </div>
+        <small>${(a.occupancy_value * 100).toFixed(1)}%</small>
+      </td>
+      <td><span class="badge ${a.alert_level === 'CRITICAL' ? 'bg-danger' : 'bg-warning text-dark'}">
+        ${a.alert_level}</span></td>
+      <td class="text-muted small">${a.alert_time}</td>
+      <td><button class="btn btn-xs btn-outline-secondary btn-sm py-0"
+           onclick="ackAlert(${a.id}, this)">确认</button></td>
+    </tr>`).join('');
+    }
+
+    async function ackAlert(id, btn) {
+        await API.post(`/api/v1/alerts/${id}/acknowledge`, {});
+        btn.closest('tr').style.opacity = '0.4';
+        btn.textContent = '已确认';
+        btn.disabled = true;
+    }
+
+    // 定时刷新统计
+    async function refreshStats() {
+        const res = await API.get('/api/v1/system/stats');
+        document.getElementById('m-infer').textContent = res.total_inferences || 0;
+        document.getElementById('m-latency').textContent = (res.avg_latency_ms || 0) + ' ms';
+        document.getElementById('m-sensor').textContent = res.total_sensor_readings || 0;
+        document.getElementById('m-alerts').textContent = res.unacknowledged_alerts || 0;
+    }
+
+    loadAlerts();
+    setInterval(loadAlerts, 15000);
+    setInterval(refreshStats, 10000);
+</script>
+{% endblock %}

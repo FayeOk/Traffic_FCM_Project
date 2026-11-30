@@ -1,0 +1,142 @@
+<!-- compare.html -->
+{% extends "base.html" %}
+{% block title %}算法对比 - FCM推演平台{% endblock %}
+{% block page_title %}多算法推理结果并行对比{% endblock %}
+{% block content %}
+<div class="row g-3">
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header"><i class="fa fa-sliders-h me-2 text-primary"></i>输入设置</div>
+            <div class="card-body" style="max-height:480px;overflow-y:auto;">
+                <div class="mb-2 d-flex gap-2 flex-wrap">
+                    <button class="btn btn-sm btn-outline-secondary" onclick="setAllCmp(0.1)">低流量</button>
+                    <button class="btn btn-sm btn-outline-warning" onclick="setAllCmp(0.5)">高峰</button>
+                    <button class="btn btn-sm btn-outline-danger" onclick="setAllCmp(0.8)">超高峰</button>
+                </div>
+                {% for edge in obs_edges %}
+                <div class="seg-slider-row" style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                    <label style="width:70px;font-size:11px;font-weight:600">{{ edge }}</label>
+                    <input type="range" class="cmp-slider" data-seg="{{ edge }}" min="0" max="1" step="0.01" value="0.2"
+                        style="flex:1">
+                    <span class="cmp-val" style="width:36px;font-size:11px;font-family:monospace">0.20</span>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-primary w-100" id="btn-cmp">
+                    <i class="fa fa-balance-scale me-2"></i>三算法并行推理
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card mb-3">
+            <div class="card-header"><i class="fa fa-chart-bar me-2 text-primary"></i>推理结果对比图</div>
+            <div class="card-body">
+                <canvas id="cmp-chart" height="140"></canvas>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header"><i class="fa fa-table me-2"></i>不可观测路段推理结果详表</div>
+            <div class="card-body p-0" style="max-height:300px;overflow-y:auto;">
+                <table class="table table-sm mb-0">
+                    <thead class="table-light sticky-top">
+                        <tr>
+                            <th>路段</th>
+                            {% for a in algorithms %}<th>{{ a | upper }}</th>{% endfor %}
+                            <th>最大差值</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cmp-table">
+                        <tr>
+                            <td colspan="{{ algorithms|length + 2 }}" class="text-center text-muted py-3">等待推理...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+    const algorithms = {{ algorithms | tojson }};
+    let cmpChart = null;
+
+    function initChart() {
+        const colors = ['#2A5298', '#27AE60', '#C0392B'];
+        const ctx = document.getElementById('cmp-chart').getContext('2d');
+        cmpChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: [], datasets: algorithms.map((a, i) => ({
+                    label: a.toUpperCase(),
+                    data: [], backgroundColor: colors[i] + 'AA', borderColor: colors[i], borderWidth: 1
+                }))
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { min: 0, max: 1, title: { display: true, text: '推理占有率' } },
+                    x: { ticks: { maxRotation: 45 } }
+                },
+                plugins: { legend: { position: 'top' } }
+            }
+        });
+    }
+
+    function setAllCmp(v) {
+        document.querySelectorAll('.cmp-slider').forEach(sl => {
+            sl.value = v;
+            sl.nextElementSibling.textContent = v.toFixed(2);
+        });
+    }
+
+    document.querySelectorAll('.cmp-slider').forEach(sl => {
+        sl.addEventListener('input', () => {
+            sl.nextElementSibling.textContent = parseFloat(sl.value).toFixed(2);
+        });
+    });
+
+    document.getElementById('btn-cmp').addEventListener('click', async () => {
+        const obs = {};
+        document.querySelectorAll('.cmp-slider').forEach(sl => {
+            obs[sl.dataset.seg] = parseFloat(sl.value);
+        });
+        const res = await API.post('/api/v1/infer/compare', { obs_values: obs });
+        if (!res.results) return;
+
+        // 找到所有不可观测路段（从第一个算法结果中筛选）
+        const firstAlgo = algorithms.find(a => res.results[a]);
+        if (!firstAlgo) return;
+        const unobsIds = Object.keys(res.results[firstAlgo])
+            .filter(id => !Object.keys(obs).includes(id));
+
+        // 更新图表
+        cmpChart.data.labels = unobsIds;
+        algorithms.forEach((algo, i) => {
+            cmpChart.data.datasets[i].data = unobsIds.map(id =>
+                res.results[algo]?.[id]?.occupancy ?? 0
+            );
+        });
+        cmpChart.update();
+
+        // 更新表格
+        document.getElementById('cmp-table').innerHTML = unobsIds.map(id => {
+            const vals = algorithms.map(a => res.results[a]?.[id]?.occupancy ?? 0);
+            const maxDiff = (Math.max(...vals) - Math.min(...vals)).toFixed(3);
+            return `<tr>
+      <td><code>${id}</code></td>
+      ${algorithms.map((a, i) => `
+        <td style="color:${occColor(vals[i])}; font-weight:600">
+          ${(vals[i] * 100).toFixed(1)}%</td>`).join('')}
+      <td><span class="badge ${parseFloat(maxDiff) > 0.15 ? 'bg-warning text-dark' : 'bg-light text-dark'}">
+          ${maxDiff}</span></td>
+    </tr>`;
+        }).join('');
+    });
+
+    initChart();
+</script>
+{% endblock %}
